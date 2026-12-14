@@ -6,6 +6,10 @@ printing your customers' data. Runs locally with Python 3.10+ and SQLite.
 
 ## Try it in a checkout
 
+[Download the tagged source](https://github.com/yossieh/csvshape/releases/latest), extract it and open a terminal in the extracted folder. No installation is required. On Windows, use `py -3` in place of `python3`.
+
+The [sample orders](examples/orders.csv) contain three intentional errors.
+
 ```sh
 python3 csvshape.py examples/orders.csv --key store --key id --require item
 ```
@@ -20,6 +24,16 @@ FAIL  5 rows, 3 invalid, 3 columns
 East and West can both have order 001. The second 001 in East is a duplicate.
 The first item spans two physical lines. Open the file in a text editor and
 jump straight to line 5 to find the repeat.
+
+Run the same command with [clean.csv](examples/clean.csv) to see a passing check.
+
+```sh
+python3 csvshape.py examples/clean.csv --key store --key id --require item
+```
+
+```text
+PASS  2 rows, 0 invalid, 3 columns
+```
 
 ## Install
 
@@ -75,7 +89,6 @@ invalid. Header drift fails the file independently of row errors.
 
 ## Contributing
 
-Run `python -m unittest discover -s tests -v`. Include a small synthetic CSV,
-the command, expected result and Python version with bug reports. Keep real
-exports out of public issues. Changes to exit codes or JSON fields should
-include tests and a migration note. MIT licensed.
+Found a CSV that behaves unexpectedly? [Report it with a synthetic example](https://github.com/yossieh/csvshape/issues/new?template=bug.md). Please keep real exports private.
+
+See the [contributor guide](CONTRIBUTING.md) for starter issues and tests, or [report a security issue privately](SECURITY.md). Licensed under [MIT](LICENSE).
