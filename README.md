@@ -93,8 +93,8 @@ invalid. Header drift fails the file independently of row errors.
 - Repeat `--require` for nonblank fields. Repeated `--key` flags form one
   composite key. Its fields must be nonblank. First occurrences reserve a
   key even if another required field is blank. Wrong-width rows, including
-  empty lines, are counted and skipped. Unknown rule indices enumerate key
-  arguments first, then required columns.
+  empty lines, are counted and skipped. Unknown rule indices enumerate
+  key arguments first, then required columns.
 - No network calls or edits to the inputs. Reports omit column names and
   cell values. Key checks use a temporary SQLite database that may write
   key values to local disk until closed. Use a trusted machine with room
