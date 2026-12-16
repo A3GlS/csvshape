@@ -35,6 +35,21 @@ python3 csvshape.py examples/clean.csv --key store --key id --require item
 PASS  2 rows, 0 invalid, 3 columns
 ```
 
+For [semicolon.csv](examples/semicolon.csv), quote the delimiter so the shell
+passes `;` to csvshape.
+
+```sh
+python3 csvshape.py examples/semicolon.csv --delimiter ";" --key id
+```
+
+```text
+FAIL  3 rows, 1 invalid, 2 columns
+  line 4  duplicate_key  first_line=2
+```
+
+The quotes in `"Paper; blue"` keep the semicolon inside one field. Line 4
+repeats the ID from line 2, so the command exits with status `1`.
+
 ## Install
 
 In a virtual environment, run `python -m pip install .` from the checkout.
@@ -78,8 +93,8 @@ invalid. Header drift fails the file independently of row errors.
 - Repeat `--require` for nonblank fields. Repeated `--key` flags form one
   composite key. Its fields must be nonblank. First occurrences reserve a
   key even if another required field is blank. Wrong-width rows, including
-  empty lines, are counted and skipped. Unknown rule indices enumerate
-  key arguments first, then required columns.
+  empty lines, are counted and skipped. Unknown rule indices enumerate key
+  arguments first, then required columns.
 - No network calls or edits to the inputs. Reports omit column names and
   cell values. Key checks use a temporary SQLite database that may write
   key values to local disk until closed. Use a trusted machine with room
